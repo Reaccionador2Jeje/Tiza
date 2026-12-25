@@ -1,0 +1,54 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Tiza · Taller de programación</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3e9;color:#243733;font:16px system-ui}header,nav,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{background:#174940;color:white;padding:13px 4%}strong{font:bold italic 36px Georgia;margin-right:18px}button,select,input{font:inherit;border:1px solid #b6c5ba;border-radius:6px;padding:7px;background:white;color:inherit;max-width:100%}button,select{cursor:pointer;font-weight:600;color:#203933}button:hover{filter:brightness(.94);outline:2px solid #819b92}main{display:grid;grid-template-columns:190px 1fr 40%;gap:16px;max-width:1440px;margin:auto;padding:20px 3%}section{min-width:0}h2{font-size:18px;margin:8px 0 14px}small{display:block;margin:12px 0;color:#536661}.chip{display:block;margin:5px 0;border:none;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 17%,white);text-align:left}.row{display:flex;align-items:center;gap:4px;background:var(--c);border-radius:7px;padding:5px 7px;margin:3px 0;color:white;font-weight:bold;flex-wrap:wrap}.row input{width:90px;color:#142824;padding:4px;flex:auto;min-width:44px}.row button{padding:2px 5px;border:none}.row b{margin-right:auto}article,textarea{background:white radial-gradient(#d6dfdc 1px,transparent 1px) 0 0/16px 16px;border:1px solid #ccd7cf;border-radius:9px;padding:12px;width:100%;height:62vh;overflow:auto;margin:12px 0}textarea{font:18px/1.6 monospace;background:white}canvas{width:100%;border:2px solid #24483e;border-radius:9px;touch-action:none}#go,.on{background:#ffd363}#msg{padding:10px 0;font-weight:bold;white-space:pre-wrap}details{line-height:1.6}summary{cursor:pointer;font-weight:bold}aside{max-height:90vh;overflow:auto}#pad button{touch-action:none;user-select:none;font-size:22px;width:52px} @media(max-width:900px){main{grid-template-columns:1fr}section:last-child{grid-row:1}canvas{max-height:34vh;width:auto;max-width:100%;display:block}aside{max-height:130px}.chip{display:inline-block;margin:3px}article,textarea{height:44vh}}
+body{--bar:#214840;--paper:#faf7eb;--text:#233e38;--accent:#ffce56;background:var(--paper);color:var(--text)}
+body[data-theme=Medianoche]{--bar:#232440;--paper:#16192d;--text:#edf0ff;--accent:#ffbd85}
+body[data-theme=Arcade]{--bar:#39236b;--paper:#eee7fb;--text:#30234c;--accent:#8fe7cc;font-family:monospace}
+body[data-theme=Arcade] button,body[data-theme=Arcade] .row{border-radius:1px;box-shadow:2px 2px 0 #201937}
+header{background:var(--bar);padding:8px 2%;font-size:14px}header img{width:62px;height:62px}strong{margin-right:6px}
+select,input{color:#172b30}#arcade,#go,.on{background:var(--accent)}#arcade{padding:9px 16px}
+main{grid-template-columns:205px minmax(340px,1fr) 40%;padding:20px 2%;gap:20px}
+aside summary{padding:7px 9px;margin:4px 0;background:#ffffff70;border-radius:4px}
+aside details[open] summary{background:#fff;color:#203933}
+.chip{width:100%;font-size:14px;margin:4px 0;padding:6px 10px}
+small{color:inherit}article,textarea{color:#223345;height:calc(100vh - 245px);min-height:280px}
+#pad{margin-top:8px}#pad button{font-size:17px}#hint{line-height:1.4;min-height:42px;font-size:15px;margin:10px 0}
+#msg{font-size:14px}#board>nav:first-child{justify-content:space-between}#board>nav button{font-size:14px}
+dialog{color:#183933;background:#fffbef;border:2px solid #214840;border-radius:12px}dialog::backdrop{background:#13283bb0}
+#gallery{width:860px;max-width:96vw;padding:22px}#catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.card{border:1px solid #98aba0;border-top:6px solid #e69f43;border-radius:8px;padding:12px;background:white}
+.card.bosque{border-top-color:#4d986d;background:#e6f6db}.card.mar{background:#d6f4ff;border-top-color:#398baa}.card.noche{background:#25284c;color:white;border-top-color:#8885d6}
+.card h3{margin:0}.card p{min-height:62px;font-size:14px}.card button{margin-right:6px}
+#back,#again{display:none}.playing #back,.playing #again{display:inline-block}.playing #expand,.playing header,.playing aside,.playing #board+*,.playing main>section:first-of-type,.playing #board details{display:none}
+.playing main{display:block;max-width:min(100%,calc(110vh - 170px));padding:8px;margin:auto}.playing canvas{width:100%;max-height:none}.playing #pad{justify-content:center}
+@media(max-width:1000px){main{grid-template-columns:1fr;padding:12px}#board{grid-row:1}aside{max-height:200px}aside details{display:inline-block;vertical-align:top;margin-right:5px}aside details[hidden]{display:none}aside details[open]{display:block}.chip{width:auto;margin:3px}canvas{max-height:38vh;width:auto;max-width:100%;margin:auto;display:block}article,textarea{height:48vh}header img{width:42px;height:42px}header select,header button{font-size:13px;padding:5px}#hint{min-height:0}#board>nav:first-child{justify-content:flex-start}#pad{justify-content:center}}
+</style>
+<header><img src="/pipo.webp" alt="Pipo, el pudú de Tiza"><strong>Tiza</strong><button id=arcade>Sala de juegos</button><select id=examples aria-label=Ejemplos><option>Junta las estrellas</option><option>Flor de colores</option><option>Mi primer saludo</option><option>En blanco</option></select><button id=install>Descargar</button><button id=openfile>Abrir</button><input hidden type=file id=file accept=".tiza,.txt"><button id=save>Guardar .tiza</button><button hidden id=mine>Mis proyectos</button><a id=login style="color:white" target="_top" href="/signin-with-chatgpt?return_to=/">Entrar con ChatGPT</a><button id=other hidden>Otras cuentas</button><select id=theme aria-label="Tema"><option>Cuaderno</option><option>Medianoche</option><option>Arcade</option></select></header>
+<dialog id=installer style="max-width:min(94vw,560px);padding:24px">
+<button style="float:right" onclick="this.closest('dialog').close()">Cerrar</button>
+<h2>Tiza para escritorio</h2>
+<p>Abre archivos <b>.tiza</b> con doble clic y programa sin conexión. Los proyectos se guardan en tu equipo.</p>
+<a style="display:inline-block;padding:10px;background:#214840;color:white;border-radius:6px" href="/api/descargas/tiza.deb" download>Descargar para Debian · 0.4.0</a>
+<p>En una terminal, dentro de la carpeta de descarga, ejecuta</p>
+<pre style="overflow:auto;padding:12px;background:#eeeada">sudo apt install ./tiza.deb</pre>
+<p>Si el escritorio abre otro editor, usa «Abrir con» y elige Tiza. En la app, pulsa Ctrl+O para abrir y Ctrl+S para guardar.</p>
+<p><a href="/api/descargas/Pipo.tiza" download>Probar con Pipo.tiza</a> · <a href="/api/descargas/Tiza.html" download>Versión portátil para navegador</a></p>
+<small>El acceso a cuentas y los proyectos en la nube se mantienen en la web.</small>
+</dialog>
+<dialog id=gallery><nav><img width=72 src="/pipo.webp" alt=Pipo><strong>Sala de juegos</strong><button onclick="this.closest('dialog').close()">Cerrar</button></nav><div id=catalog></div></dialog>
+<dialog id=choices style="border:2px solid #174940;border-radius:10px;width:365px;max-width:95vw">
+<h2>Entrar en Tiza</h2>
+<p>Cada cuenta tiene sus propios proyectos.</p>
+<nav id=providers></nav>
+<p id=notice role=status></p>
+<button onclick="this.closest('dialog').close()">Volver al editor</button></dialog>
+<dialog id=dialog style="border:2px solid #174940;border-radius:10px;max-width:95vw"><button style="float:right" onclick="this.parentNode.close()">Cerrar</button><h2>Mis proyectos</h2><small id=identity></small><input id=titleBox maxlength=60 placeholder="Nombre del proyecto"><button id=cloud>Guardar en mi cuenta</button><p>Abrir un proyecto guardado</p><nav id=saved></nav></dialog>
+<main><aside id=tools><h2>Instrucciones</h2><input id=find type=search placeholder="Buscar bloques" aria-label="Buscar bloques"><small>Pulsa el nombre de un bloque para insertar debajo. La línea amarilla marca el lugar.</small></aside>
+<section><nav><button id=blocks>Bloques</button><button id=code>Código</button><button id=share>Compartir</button><button id=undo>↶ Deshacer</button></nav><article id=list></article><textarea id=src spellcheck=false aria-label="Código Tiza"></textarea><footer><button id=go>▶ Ejecutar</button><button id=stop>■ Parar</button><button id=reset>Limpiar escenario</button></footer></section>
+<section id=board><nav><h2>Escenario</h2><button id=again>Reiniciar</button><button id=pause>Ⅱ Pausa</button><button id=expand>Ampliar</button><button id=back>Volver al editor</button></nav><p id=hint></p><canvas width=480 height=360 id=stage></canvas><nav id=pad></nav><div id=msg role=status></div>
+<details><summary>Cómo programar con Tiza</summary>
+<p>Pipo es un pudú. Prueba «disfraz 🐸» o «disfraz pipo». Para cambiar de paisaje escribe «fondo bosque», «fondo mar» o «fondo noche».</p><p>«crear meta 🍎 380 100» coloca una manzana en x 380, y 100. Usa «si toca meta» para detectar al personaje. «velocidad meta 2 1» define el movimiento. Dentro de «siempre» usa «avanzarObjetos» y «rebote meta».</p><p>«plataforma 50 260 150 18» recibe x, y, ancho y alto. Configura «gravedad 0.55» antes del bucle y ejecuta «física» dentro. «saltar 11» funciona cuando tocas suelo.</p><p>Compartir copia un enlace con todo el código. Evita incluir datos privados. Abrir un enlace no ejecuta el juego automáticamente.</p><p>Empieza con «Mi primer saludo». Cambia el mensaje y pulsa Ejecutar. En Bloques usa ↑ y ↓ para ordenar. En Código escribe una instrucción por línea. Los espacios al inicio son opcionales.</p>
+<p>El personaje empieza en el centro (240, 180) mirando a la derecha. Usa «ir 100 80» para colocarlo. La altura crece hacia abajo. «girar 90» gira en sentido horario. Con «lápiz» dibujas hasta usar «levantar».</p>
+<p>Cierra cada «repetir», «si» y «siempre» con «fin». Prueba «si tecla arriba», «si toca estrella», «si borde» o «si puntos >= 5». También puedes usar espacio. «esperar» usa segundos.</p>
+<p>«poner vidas 3» crea una variable. «sumar vidas -1» le resta uno. Usa su nombre como número o escribe «decir Quedan $vidas». Los colores aceptan rojo, azul, verde, naranja, rosa, morado, negro o un código hexadecimal.</p>
+<p>Guarda tu proyecto antes de cerrar. Para volver, abre el archivo .tiza desde aquí.</p></details></section></main>

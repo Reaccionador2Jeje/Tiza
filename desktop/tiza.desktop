@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Tiza
+GenericName=Editor de juegos 2D
+Comment=Crea y abre proyectos de Tiza sin conexión
+Exec=/usr/bin/tiza -- %f
+Icon=tiza
+Terminal=false
+Categories=Development;
+MimeType=application/x-tiza;
+StartupNotify=true

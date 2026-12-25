@@ -1,0 +1,19 @@
+fondo bosque
+ir 50 295
+gravedad 0.55
+plataforma 0 335 480 25
+plataforma 125 245 165 18
+plataforma 295 170 150 18
+crear meta 🍎 390 145
+siempre
+  caminar 4
+  si tecla espacio
+    saltar 11
+  fin
+  física
+  si toca meta
+    quitar meta
+    decir ¡Lo lograste!
+    terminar
+  fin
+fin
